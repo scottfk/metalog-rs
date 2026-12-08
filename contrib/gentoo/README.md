@@ -54,8 +54,8 @@ you can't roll back.
 ```sh
 # package.accept_keywords: it's a live ebuild
 =app-admin/metalog-20260902_p9999 **
-# package.mask: metalog-rs ports exactly 20260902, so nothing newer may replace it
->app-admin/metalog-20260902_p9999
+# package.mask: only metalog-rs's ebuild; Gentoo's C releases never replace it
+app-admin/metalog::gentoo
 ```
 
 ## Before switching: a binary package of the C metalog
@@ -88,6 +88,7 @@ metalog isn't needed to boot, so if something goes wrong, stopping it
 ## Going back
 
 ```sh
+rm /etc/portage/package.mask/metalog                # let Gentoo's C release in again
 emerge -1 --usepkgonly =app-admin/metalog-20260902   # or without --usepkgonly, to build it
 rc-service metalog restart
 ```
