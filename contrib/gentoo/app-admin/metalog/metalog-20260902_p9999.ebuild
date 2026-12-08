@@ -2,13 +2,15 @@
 # Distributed under the terms of the GNU General Public License v2
 # 20261111 - Created by Claude (claude.ai, Anthropic) - scottfk
 # 20261115 - Fetch from GitHub; the repo moved off Codeberg - Claude - scottfk
+# 20261208 - Pin by masking app-admin/metalog::gentoo instead of a version - Claude - scottfk
 
 # metalog 20260902 with the daemon from metalog-rs (a strict-compatibility
 # Rust port, built live from git).  Upstream's release supplies the
 # configuration, man pages and docs; Gentoo's files (init script, conf.d,
 # consolelog.sh, systemd unit, the metalog.conf patch) are the same as
-# app-admin/metalog-20260902's.  Pin the release with a package.mask of
-# >app-admin/metalog-20260902_p9999: metalog-rs ports exactly 20260902.
+# app-admin/metalog-20260902's.
+# metalog-rs ports exactly 20260902; keep Gentoo's builds out with a
+# package.mask of app-admin/metalog::gentoo (remove it to go back to C).
 
 EAPI=8
 
@@ -114,5 +116,6 @@ pkg_postinst() {
 	elog "metalog is now metalog-rs's (${EROOT}/usr/sbin/metalog)."
 	elog "Its known differences from C are in ${EROOT}/usr/share/doc/${PF}/metalog-rs/QUIRKS.md*."
 	elog "The running daemon is still the old one: rc-service metalog restart"
-	elog "To go back, emerge the C release: emerge -1 =app-admin/metalog-${METALOG_PV}"
+	elog "To go back, remove any package.mask of app-admin/metalog::gentoo and"
+	elog "emerge the C release: emerge -1 =app-admin/metalog-${METALOG_PV}"
 }
